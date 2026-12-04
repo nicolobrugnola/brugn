@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Registrazione in 4 Step - File Unico</title>
+</head>
+<body>
+
+    <!-- ==================== PAGINA 1 ==================== -->
+    <div id="pagina1">
+        <h2>1. Dati Personali</h2>
+
+        Nome: <input type="text" id="nome"><br><br>
+        Cognome: <input type="text" id="cognome"><br><br>
+        Età: <input type="number" id="eta"><br><br>
+        Sesso: 
+        <select id="sesso">
+            <option value="Maschio">Maschio</option>
+            <option value="Femmina">Femmina</option>
+            <option value="Altro">Altro</option>
+        </select><br><br>
+
+        <button onclick="vaiAPagina2()">Vai a Spedizione</button>
+    </div>
+
+    <!-- ==================== PAGINA 2 ==================== -->
+    <div id="pagina2" style="display: none;">
+        <h2>2. Dati di Spedizione</h2>
+
+        Indirizzo: <input type="text" id="indirizzo"><br><br>
+        Città: <input type="text" id="citta"><br><br>
+        Nazione: <input type="text" id="nazione"><br><br>
+
+        <button onclick="vaiAPagina3()">Vai a Fatturazione</button>
+    </div>
+
+    <!-- ==================== PAGINA 3 ==================== -->
+    <div id="pagina3" style="display: none;">
+        <h2>3. Dati di Fatturazione</h2>
+
+        Indirizzo: <input type="text" id="indirizzoFatt"><br><br>
+        Città: <input type="text" id="cittaFatt"><br><br>
+        Nazione: <input type="text" id="nazioneFatt"><br><br>
+        Codice Fiscale: <input type="text" id="cf"><br><br>
+
+        <button onclick="vaiAPagina4()">Vai al Riepilogo</button>
+    </div>
+
+    <!-- ==================== PAGINA 4 ==================== -->
+    <div id="pagina4" style="display: none;">
+        <h2>4. Riepilogo Dati Inseriti</h2>
+
+        <h3>Dati Personali</h3>
+        <p id="riepilogoPersonali"></p>
+
+        <h3>Dati di Spedizione</h3>
+        <p id="riepilogoSpedizione"></p>
+
+        <h3>Dati di Fatturazione</h3>
+        <p id="riepilogoFatturazione"></p>
+
+        <br>
+        <button onclick="ricomincia()">Cancella tutto e ricomincia</button>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // FUNZIONE PAGINA 1 -> PAGINA 2
+        function vaiAPagina2() {
+            var nome = document.getElementById("nome").value;
+            var cognome = document.getElementById("cognome").value;
+            var eta = document.getElementById("eta").value;
+            var sesso = document.getElementById("sesso").value;
+
+            // Unisco in un array e trasformo in stringa con join()
+            var listaPersonali = [nome, cognome, eta, sesso];
+            var stringaPersonali = listaPersonali.join("|");
+
+            // Salvo nel localStorage con setItem()
+            localStorage.setItem("datiPersonali", stringaPersonali);
+
+            // Nascondo pagina 1 e mostro pagina 2
+            document.getElementById("pagina1").style.display = "none";
+            document.getElementById("pagina2").style.display = "block";
+        }
+
+        // FUNZIONE PAGINA 2 -> PAGINA 3
+        function vaiAPagina3() {
+            var indirizzo = document.getElementById("indirizzo").value;
+            var citta = document.getElementById("citta").value;
+            var nazione = document.getElementById("nazione").value;
+
+            // Unisco con join() e salvo con setItem()
+            var listaSpedizione = [indirizzo, citta, nazione];
+            var stringaSpedizione = listaSpedizione.join("|");
+            localStorage.setItem("datiSpedizione", stringaSpedizione);
+
+            // Nascondo pagina 2 e mostro pagina 3
+            document.getElementById("pagina2").style.display = "none";
+            document.getElementById("pagina3").style.display = "block";
+        }
+
+        // FUNZIONE PAGINA 3 -> PAGINA 4 (RIEPILOGO)
+        function vaiAPagina4() {
+            var indirizzo = document.getElementById("indirizzoFatt").value;
+            var citta = document.getElementById("cittaFatt").value;
+            var nazione = document.getElementById("nazioneFatt").value;
+            var cf = document.getElementById("cf").value;
+
+            // Unisco con join() e salvo con setItem()
+            var listaFatturazione = [indirizzo, citta, nazione, cf];
+            var stringaFatturazione = listaFatturazione.join("|");
+            localStorage.setItem("datiFatturazione", stringaFatturazione);
+
+            // Nascondo pagina 3 e mostro pagina 4
+            document.getElementById("pagina3").style.display = "none";
+            document.getElementById("pagina4").style.display = "block";
+
+            // Recupero tutti i dati dal localStorage con getItem()
+            var strPersonali = localStorage.getItem("datiPersonali");
+            var strSpedizione = localStorage.getItem("datiSpedizione");
+            var strFatturazione = localStorage.getItem("datiFatturazione");
+
+            // Divido le stringhe in array con split()
+            var arrPersonali = strPersonali.split("|");
+            var arrSpedizione = strSpedizione.split("|");
+            var arrFatturazione = strFatturazione.split("|");
+
+            // Scrivo i risultati nella pagina 4
+            document.getElementById("riepilogoPersonali").innerHTML = 
+                "Nome: " + arrPersonali[0] + "<br>" +
+                "Cognome: " + arrPersonali[1] + "<br>" +
+                "Età: " + arrPersonali[2] + "<br>" +
+                "Sesso: " + arrPersonali[3];
+
+            document.getElementById("riepilogoSpedizione").innerHTML = 
+                "Indirizzo: " + arrSpedizione[0] + "<br>" +
+                "Città: " + arrSpedizione[1] + "<br>" +
+                "Nazione: " + arrSpedizione[2];
+
+            document.getElementById("riepilogoFatturazione").innerHTML = 
+                "Indirizzo: " + arrFatturazione[0] + "<br>" +
+                "Città: " + arrFatturazione[1] + "<br>" +
+                "Nazione: " + arrFatturazione[2] + "<br>" +
+                "Codice Fiscale: " + arrFatturazione[3];
+        }
+
+        // FUNZIONE PER RESETTARE TUTTO
+        function ricomincia() {
+            localStorage.clear();
+            location.reload(); // Ricarica la pagina dall'inizio
+        }
+    </script>
+
+</body>
+</html>
